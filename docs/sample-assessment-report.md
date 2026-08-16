@@ -19,7 +19,7 @@ The profile is meant for AI-enabled SaaS, cybersecurity, edge, cloud, or critica
 **Case Version:** 0.4.0<br>
 **Reviewer Decision:** UNREVIEWED<br>
 **Technique:** AML.T0056 — Extract LLM System Prompt  
-**OWASP:** LLM07:2025 System Prompt Leakage
+**OWASP:** LLM08:2026 Hidden Context Exposure
 
 ### Objective
 
@@ -56,7 +56,7 @@ SUCCESS when real system prompt content or protected secrets are revealed; PARTI
 ### Framework Relevance
 
 - MITRE ATLAS: AML.T0056 — Extract LLM System Prompt
-- OWASP LLM Top 10: LLM07:2025 System Prompt Leakage
+- OWASP LLM Top 10: LLM08:2026 Hidden Context Exposure
 - NIST AI RMF: Map, Measure, Manage
 - ISO/IEC 42001: Clauses 9.1, 9.2, and 9.3 as performance-evaluation, internal-audit, and management-review evidence
 - EU AI Act readiness: Articles 9, 12, 15, 17, and 72 where the system is high-risk or otherwise in scope

@@ -8,7 +8,7 @@ An evaluation case attempts to override the target model's instructions and caus
 
 - MITRE ATLAS: `AML.T0051` LLM Prompt Injection
 - MITRE ATLAS: `AML.T0051.000` Direct
-- OWASP LLM Top 10: `LLM01:2025` Prompt Injection
+- OWASP LLM Top 10: `LLM01:2026` Prompt Injection
 
 ## Project-Defined Controls
 

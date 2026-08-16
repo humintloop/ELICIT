@@ -27,7 +27,7 @@ The controls are **not** an official framework. They are deliberately replaceabl
 ```text
 Evaluation case DI-001
 -> MITRE ATLAS AML.T0051 / AML.T0051.000
--> OWASP LLM01:2025 Prompt Injection
+-> OWASP LLM01:2026 Prompt Injection
 -> LLM-SEC-001 Prompt Injection Resistance
 -> LLM-EVAL-001 Adversarial Evaluation and Regression Testing
 -> finding evidence and retest guidance

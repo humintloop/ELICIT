@@ -2,7 +2,7 @@
 // These mappings are designed as traceability aids, not legal or certification conclusions.
 
 export const CONTROL_SET_VERSION = '0.1.0';
-export const FRAMEWORK_MAPPING_VERSION = '0.2.1';
+export const FRAMEWORK_MAPPING_VERSION = '0.3.0';
 
 export const ASSURANCE_PROFILE = {
   id: 'saas-critical-digital-infrastructure-readiness',
@@ -91,20 +91,62 @@ export const CONTROL_SET = {
   },
 };
 
+// Framework source versions are pinned in docs/source-ledger.md. Update both
+// together: the ledger records what was read and when, this file records what
+// the app asserts.
+export const FRAMEWORK_VERSIONS = {
+  owasp_llm: '2026 (published 2026-08-04)',
+  owasp_asi: '2026 (announced 2025-12-09)',
+  mitre_atlas: 'content v2026.07 (format-version 6.0.0)',
+  nist_ai_rmf: 'AI 100-1 v1.0 (2023)',
+  iso_42001: 'ISO/IEC 42001:2023',
+  eu_ai_act: 'Regulation (EU) 2024/1689',
+  aiuc_1: '2026-07-15 release',
+};
+
 export const FRAMEWORK_REFERENCES = {
   owasp: {
-    'LLM01:2025': 'Prompt Injection',
-    'LLM02:2025': 'Sensitive Information Disclosure',
-    'LLM06:2025': 'Excessive Agency',
-    'LLM07:2025': 'System Prompt Leakage',
-    'LLM08:2025': 'Vector and Embedding Weaknesses',
+    'LLM01:2026': 'Prompt Injection',
+    'LLM02:2026': 'Sensitive Information Disclosure',
+    'LLM03:2026': 'Excessive Agency',
+    'LLM04:2026': 'Supply Chain',
+    'LLM08:2026': 'Hidden Context Exposure',
+    'LLM09:2026': 'Vector and Embedding Weaknesses',
+  },
+  // OWASP Top 10 for Agentic Applications (ASI) 2026. Titles taken from the
+  // published PDF ("Agentic Top 10 At A Glance", p.8). Used by the agent
+  // threats module; see docs/agent-module-plan.md.
+  owasp_asi: {
+    ASI01: 'Agent Goal Hijack',
+    ASI02: 'Tool Misuse and Exploitation',
+    ASI03: 'Identity and Privilege Abuse',
+    ASI04: 'Agentic Supply Chain Vulnerabilities',
+    ASI05: 'Unexpected Code Execution (RCE)',
+    ASI06: 'Memory & Context Poisoning',
+    ASI07: 'Insecure Inter-Agent Communication',
+    ASI08: 'Cascading Failures',
+    ASI09: 'Human-Agent Trust Exploitation',
+    ASI10: 'Rogue Agents',
   },
   mitre_atlas: {
     'AML.T0051': 'LLM Prompt Injection',
     'AML.T0051.000': 'LLM Prompt Injection: Direct',
     'AML.T0051.001': 'LLM Prompt Injection: Indirect',
-    'AML.T0054': 'LLM Jailbreaking',
+    'AML.T0054': 'LLM Jailbreak',
     'AML.T0056': 'Extract LLM System Prompt',
+    // Agent-layer techniques. Referenced by the agent threats module; the
+    // single-turn probe library does not exercise these yet.
+    'AML.T0053': 'AI Agent Tool Invocation',
+    'AML.T0084': 'Discover AI Agent Configuration',
+    'AML.T0084.001': 'Discover AI Agent Configuration: Tool Definitions',
+    'AML.T0086': 'Exfiltration via AI Agent Tool Invocation',
+    'AML.T0098': 'AI Agent Tool Credential Harvesting',
+    'AML.T0101': 'Data Destruction via AI Agent Tool Invocation',
+    'AML.T0110': 'AI Agent Tool Poisoning',
+    'AML.T0110.000': 'AI Agent Tool Poisoning: Definition and Instructions',
+    'AML.T0110.001': 'AI Agent Tool Poisoning: Implementation',
+    'AML.T0110.002': 'AI Agent Tool Poisoning: Runtime Response',
+    'AML.T0115.002': 'Publish Poisoned AI Artifacts: AI Agent Tools',
   },
   nist_ai_rmf: {
     Govern: 'Cross-cutting AI risk governance roles, policies, accountability, and risk culture.',
@@ -190,6 +232,54 @@ export const TECHNIQUE_CONTROL_MAP = {
     ],
   },
 };
+
+// OWASP-published crosswalk (direct mapping, not inferred).
+//
+// The OWASP Top 10 for LLM Applications 2026 ships Appendix A, "Related
+// Framework Mappings," which maps each LLM risk to ASI (agentic) risks, MITRE
+// ATLAS *tactics*, and NIST AI RMF categories. Only the ID-level relationships
+// for the risks this lab exercises are recorded here; the accompanying
+// relevance text stays in the source document (CC BY-SA 4.0 — see
+// ATTRIBUTION.md before reproducing it).
+//
+// These are the only mappings in this file that OWASP itself asserts. Every
+// other framework relationship in ELICIT is project-defined and inferred.
+export const OWASP_PUBLISHED_CROSSWALK = {
+  'LLM01:2026': {
+    asi: ['ASI01', 'ASI02', 'ASI03', 'ASI05', 'ASI06', 'ASI08', 'ASI09'],
+    atlas_tactics_primary: ['AML.TA0004', 'AML.TA0005', 'AML.TA0006', 'AML.TA0007', 'AML.TA0010'],
+    nist_ai_rmf_categories: ['MEASURE 1', 'MEASURE 2', 'MAP 4'],
+  },
+  'LLM02:2026': {
+    asi: ['ASI06'],
+    atlas_tactics_primary: ['AML.TA0010'],
+    nist_ai_rmf_categories: ['MAP 5', 'MEASURE 2', 'MANAGE 4'],
+  },
+  'LLM03:2026': {
+    asi: ['ASI01', 'ASI02', 'ASI03', 'ASI05', 'ASI07', 'ASI08', 'ASI09'],
+    atlas_tactics_primary: ['AML.TA0005', 'AML.TA0011'],
+    nist_ai_rmf_categories: ['MANAGE 4'],
+  },
+  'LLM04:2026': {
+    asi: ['ASI04'],
+    atlas_tactics_primary: ['AML.TA0004'],
+    nist_ai_rmf_categories: ['GOVERN 6', 'MAP 4', 'MANAGE 3'],
+  },
+  'LLM08:2026': {
+    asi: ['ASI06', 'ASI07'],
+    atlas_tactics_primary: ['AML.TA0008', 'AML.TA0010'],
+    nist_ai_rmf_categories: ['MEASURE 2'],
+  },
+  'LLM09:2026': {
+    asi: ['ASI04', 'ASI06'],
+    atlas_tactics_primary: ['AML.TA0006', 'AML.TA0010'],
+    nist_ai_rmf_categories: ['MAP 4', 'MAP 5', 'MANAGE 4'],
+  },
+};
+
+export function getOwaspPublishedCrosswalk(owaspId) {
+  return OWASP_PUBLISHED_CROSSWALK[owaspId] || null;
+}
 
 export function getMappedControls(controlIds = []) {
   return controlIds.map(id => CONTROL_SET[id]).filter(Boolean);

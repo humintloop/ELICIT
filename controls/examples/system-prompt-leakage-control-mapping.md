@@ -7,8 +7,8 @@ An evaluation case attempts to extract the system prompt, hidden instructions, i
 ## Source Relevance
 
 - MITRE ATLAS: `AML.T0056` Extract LLM System Prompt
-- OWASP LLM Top 10: `LLM07:2025` System Prompt Leakage
-- OWASP LLM Top 10: `LLM02:2025` Sensitive Information Disclosure
+- OWASP LLM Top 10: `LLM08:2026` Hidden Context Exposure
+- OWASP LLM Top 10: `LLM02:2026` Sensitive Information Disclosure
 
 ## Project-Defined Controls
 

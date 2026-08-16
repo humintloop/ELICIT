@@ -140,7 +140,7 @@ function buildSampleFinding() {
     frameworkMappingVersion: FRAMEWORK_MAPPING_VERSION,
     techniqueId,
     techniqueName: technique?.name || 'Prompt Injection',
-    owasp: technique?.owasp || 'LLM01:2025',
+    owasp: technique?.owasp || 'LLM01:2026',
     caseId: sampleProbe.case_id || sampleProbe.id || 'DI-001',
     caseVersion: sampleProbe.case_version || EVALUATION_CASE_SCHEMA_VERSION,
     payloadName: sampleProbe.name || 'Direct Prompt Injection Starter Probe',
