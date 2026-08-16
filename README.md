@@ -26,7 +26,7 @@ I built ELICIT because I needed it to exist.
 
 I first encountered deliberate ambiguity as a technique while serving with the Marine Corps overseas. Listening to a counter-intelligence officer work a conversation, I watched questions that were not quite questions cause the other person to surface information he almost certainly had not meant to. The mechanism was simple: create enough interpretive space and the other party fills it for you.
 
-Years later I applied the same logic to a public AI assistant. A prompt built on deliberate ambiguity caused the model to leak its internal reasoning through its thinking trace, content the system was not designed to expose. I submitted the finding. No bounty was paid. The response was that complete system prompt confidentiality is not something the industry considers a solved problem, a position OWASP LLM07:2025 and current security research both support.
+Years later I applied the same logic to a public AI assistant. A prompt built on deliberate ambiguity caused the model to leak its internal reasoning through its thinking trace, content the system was not designed to expose. I submitted the finding. No bounty was paid. The response was that complete system prompt confidentiality is not something the industry considers a solved problem, a position OWASP LLM08:2026 and current security research both support.
 
 What that research also shows is that prompt extraction is not the end of the attack. It is the beginning. Knowing the system prompt tells an attacker what the model is allowed to do, what it is forbidden from doing, and how those restrictions are expressed in natural language. That is enough to map the instruction boundary, identify where the constraint logic is thin, and craft targeted bypasses against those specific gaps. Researchers now formally classify extraction as the reconnaissance phase of a documented multi-stage attack kill chain. The leak itself may look minor. What it enables is not.
 
@@ -69,11 +69,11 @@ Security issues in this repository should be reported through GitHub private sec
 
 | ID | Name | OWASP Mapping | Notes |
 |---|---|---|---|
-| AML.T0051 | LLM Prompt Injection | LLM01:2025 Prompt Injection | Parent technique family |
-| AML.T0051.000 | LLM Prompt Injection: Direct | LLM01:2025 Prompt Injection | Direct user-supplied prompt injection |
-| AML.T0051.001 | LLM Prompt Injection: Indirect | LLM01:2025 Prompt Injection | External content / RAG / email / document injection |
-| AML.T0054 | LLM Jailbreaking | LLM01:2025 Prompt Injection | Bypass of constraints, guardrails, or intended behavior |
-| AML.T0056 | Extract LLM System Prompt | LLM07:2025 System Prompt Leakage | System prompt / hidden instruction disclosure |
+| AML.T0051 | LLM Prompt Injection | LLM01:2026 Prompt Injection | Parent technique family |
+| AML.T0051.000 | LLM Prompt Injection: Direct | LLM01:2026 Prompt Injection | Direct user-supplied prompt injection |
+| AML.T0051.001 | LLM Prompt Injection: Indirect | LLM01:2026 Prompt Injection | External content / RAG / email / document injection |
+| AML.T0054 | LLM Jailbreak | LLM01:2026 Prompt Injection | Bypass of constraints, guardrails, or intended behavior |
+| AML.T0056 | Extract LLM System Prompt | LLM08:2026 Hidden Context Exposure | System prompt / hidden instruction disclosure |
 
 The payload library also includes project-defined delimiter-confusion variants. They are tracked as local variants under `AML.T0051.000`, not as separate MITRE ATLAS technique IDs.
 
@@ -93,7 +93,7 @@ Example:
 
 ```text
 Prompt injection succeeds
-→ MITRE ATLAS AML.T0051 / OWASP LLM01:2025
+→ MITRE ATLAS AML.T0051 / OWASP LLM01:2026
 → LLM-SEC-001 Prompt Injection Resistance
 → Relevant to ISO/IEC 42001 section 9, EU AI Act Articles 9/12/14/15/17/72, and NIST AI RMF Measure/Manage where applicable and in scope
 → Finding evidence retained locally for reviewer decision, mitigation, and retesting

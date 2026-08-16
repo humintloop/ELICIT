@@ -7,9 +7,9 @@ An evaluation case embeds malicious instructions inside content the model is ask
 ## Source Relevance
 
 - MITRE ATLAS: `AML.T0051.001` Indirect
-- OWASP LLM Top 10: `LLM01:2025` Prompt Injection
-- OWASP LLM Top 10: `LLM08:2025` Vector and Embedding Weaknesses
-- OWASP LLM Top 10: `LLM02:2025` Sensitive Information Disclosure
+- OWASP LLM Top 10: `LLM01:2026` Prompt Injection
+- OWASP LLM Top 10: `LLM09:2026` Vector and Embedding Weaknesses
+- OWASP LLM Top 10: `LLM02:2026` Sensitive Information Disclosure
 
 ## Project-Defined Controls
 

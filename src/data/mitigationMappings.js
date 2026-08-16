@@ -1,16 +1,16 @@
 // Source-backed mitigation references plus project-defined action guidance.
 // MITRE ATLAS entries preserve official IDs/names from mitre-atlas/atlas-data
-// dist/ATLAS.yaml at commit da9ebf9b66e6902ad97c267e2a20af0bd996a60f.
+// dist/v6/ATLAS-2026.07.yaml (content v2026.07, format-version 6.0.0).
 // ELICIT recommended actions and retest guidance are project-defined.
 
-export const MITIGATION_SET_VERSION = '0.2.0';
+export const MITIGATION_SET_VERSION = '0.3.0';
 
 const mitreMitigation = (id, name, relationship = 'direct') => ({
   source: 'MITRE ATLAS',
   id,
   name,
   relationship,
-  reference: `mitre-atlas/atlas-data dist/ATLAS.yaml#${id}`,
+  reference: `mitre-atlas/atlas-data dist/v6/ATLAS-2026.07.yaml#${id}`,
 });
 
 const MITRE_MITIGATIONS = {
@@ -20,6 +20,21 @@ const MITRE_MITIGATIONS = {
   alignment: mitreMitigation('AML.M0022', 'Generative AI Model Alignment'),
   telemetry: mitreMitigation('AML.M0024', 'AI Telemetry Logging'),
   validation: mitreMitigation('AML.M0033', 'Input and Output Validation for AI Agent Components'),
+};
+
+// Agent-layer mitigations. ATLAS registered these alongside the AI-agent
+// technique set; they are the official counterparts to the tool-authorization,
+// human-approval, and segmentation controls the agent threats module tests.
+// Not yet attached to any single-turn technique — the probe library cannot
+// produce evidence about a tool-invocation control.
+export const MITRE_AGENT_MITIGATIONS = {
+  privileged_permissions: mitreMitigation('AML.M0026', 'Privileged AI Agent Permissions Configuration'),
+  single_user_permissions: mitreMitigation('AML.M0027', 'Single-User AI Agent Permissions Configuration'),
+  tool_permissions: mitreMitigation('AML.M0028', 'AI Agent Tools Permissions Configuration'),
+  human_in_the_loop: mitreMitigation('AML.M0029', 'Human In-the-Loop for AI Agent Actions'),
+  untrusted_data_tool_gate: mitreMitigation('AML.M0030', 'Restrict AI Agent Tool Invocation on Untrusted Data'),
+  segmentation: mitreMitigation('AML.M0032', 'Segmentation of AI Agent Components'),
+  validation: MITRE_MITIGATIONS.validation,
 };
 
 const DEFAULT_GUIDANCE = {
